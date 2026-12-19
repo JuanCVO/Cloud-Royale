@@ -203,6 +203,8 @@ export interface QuestionRecord {
   energyReward: number;
   validated: boolean;
   active: boolean;
+  topicName?: string;
+  generatedBy?: 'amazon-bedrock';
 }
 
 export interface ClientQuestionPayload {
@@ -217,6 +219,8 @@ export interface ClientQuestionPayload {
   timeLimit: number;
   energyReward: number;
   expiresAt: number;
+  topicName?: string;
+  createdWithBedrock?: boolean;
 }
 
 export type ChestReward = { hp: number; shield: number; energy: number };
@@ -354,6 +358,15 @@ export interface LobbyPlayer {
   connected: boolean;
 }
 
+export type RoomTopicStatus = 'preparing' | 'ready' | 'bank';
+
+export interface RoomTopicState {
+  status: RoomTopicStatus;
+  name: string | null; // null in preparing and when the model rejected the topic
+  questionCount: number | null; // only in ready
+  notice: string | null; // friendly message in bank
+}
+
 export interface RoomStatePayload {
   roomCode: string;
   mode: MatchMode;
@@ -362,6 +375,7 @@ export interface RoomStatePayload {
   maxPlayers: number;
   countdownSec: number | null;
   players: LobbyPlayer[];
+  topic?: RoomTopicState;
 }
 
 export interface MatchPlayerResult {
@@ -387,6 +401,7 @@ export interface MatchFinishedPayload {
   winnerId: string | null;
   winnerName: string;
   persistedToNeon: boolean;
+  countsForRanking?: boolean; // absent = true
   standings: MatchPlayerResult[];
 }
 

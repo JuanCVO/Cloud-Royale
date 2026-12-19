@@ -20,10 +20,22 @@ Al entrar en el radio de un cofre disponible, el servidor reserva el cofre y env
 4. `duel:result` comunica la solución, el daño y cuánto absorbió el escudo. El servidor otorga 4,2 segundos para moverse antes de otro duelo.
 5. Al quedar una sola persona o bot con vida, el servidor emite `match:finished`. La posición se determina por el orden inverso de eliminación.
 
+## Salas por tema
+
+Quien crea una sala competitiva puede indicar un tema. `room:create` responde con el código antes de generar nada y después `RoomManager.startTopicGeneration()` pide 24 preguntas a Bedrock en cuatro lotes paralelos. El tema se limpia en el servidor y se envía al modelo como dato delimitado.
+
+1. La sala pasa por `preparando` y termina en `listo` o `banco` como máximo 20 segundos después. Mientras prepara, `room:start` se rechaza.
+2. `SpendLimiter` admite 3 generaciones por jugador cada 10 minutos y 30 en el servidor cada hora, con ventana deslizante. Si se supera alguno, la sala usa el banco sin llamar a Bedrock.
+3. Con menos de 8 preguntas válidas, un rechazo del tema, un error o la falta de credenciales, la sala usa el banco del juego.
+4. Las preguntas viven solo en la memoria del servidor. `room:state`, los registros y la API no incluyen su texto, y `correctAnswer` y `explanation` solo salen en `chest:result` y `duel:result`.
+5. Durante la partida no hay llamadas a Bedrock. Los cofres y duelos eligen primero preguntas del tema que los jugadores no hayan visto y luego del banco.
+6. Estas salas no se listan en `/api/rooms` ni en `room:quick_play`. Al terminar no se escribe en `results` ni se llama a `persistCompetitiveMatchResult()`, y `match:finished` indica que no cuentan para la clasificación.
+
 ## Persistencia y servicios
 
 - Neon PostgreSQL y Drizzle guardan resultados competitivos por partida, sin escribir cada movimiento. Cuando las consultas no están disponibles, la API usa el historial acotado del proceso en `server/game/sessionResults.ts`. Los bots quedan fuera de la clasificación. La última práctica se muestra por separado.
-- Amazon Bedrock puede generar ejercicios y análisis al terminar una partida. El juego evalúa las respuestas con `shared/questionBank.ts`, sin depender de la latencia del modelo.
+- Amazon Bedrock puede generar ejercicios y análisis al terminar una partida, y las preguntas de las salas por tema antes de empezarla. El juego evalúa las respuestas con `gradeQuestionAnswer()`, sin depender de la latencia del modelo.
+- El modelo de Bedrock es el de `BEDROCK_MODEL_ID`. Sin región o modelo configurados, el servidor no llama a Bedrock y el juego sigue funcionando con el banco fijo.
 - La aplicación puede servirse desde el servidor Node en EC2 detrás de Nginx o desde Amplify con la API y Socket.IO en EC2. La portada admite distribución por CloudFront desde S3.
 - El servidor permite cargar secretos desde Secrets Manager y enviar métricas a CloudWatch. El estado de las integraciones se consulta en `/api/health`.
 - La plantilla CDK incluye recursos de Cognito y Lambda. El cliente utiliza sesiones de invitado. La función de mantenimiento del CDK todavía usa un controlador de ejemplo y requiere empaquetar el código de Lambda antes de usarla.

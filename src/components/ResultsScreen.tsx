@@ -131,7 +131,9 @@ export function ResultsScreen() {
           </div>
         )}
         <p className="text-sm text-slate-300">
-          {result.mode === 'training'
+          {result.countsForRanking === false
+            ? 'Esta partida no suma a la clasificación'
+            : result.mode === 'training'
             ? 'Entrenamiento terminado. Tu clasificación competitiva se mantiene.'
             : result.persistedToNeon ? 'Partida registrada en la clasificación.' : 'Resultado de esta sesión.'}
         </p>

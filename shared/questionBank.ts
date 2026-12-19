@@ -153,6 +153,8 @@ export function toClientQuestion(params: {
     timeLimit: question.timeLimit,
     energyReward: question.energyReward,
     expiresAt: now + question.timeLimit * 1000,
+    ...(question.topicName ? { topicName: question.topicName } : {}),
+    ...(question.generatedBy === 'amazon-bedrock' ? { createdWithBedrock: true } : {}),
   };
 }
 

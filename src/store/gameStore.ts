@@ -174,6 +174,8 @@ interface GameStore {
 
   // Room & Match
   roomState: RoomStatePayload | null;
+  /** Tema que escribió el anfitrión; se muestra mientras la sala está en `preparing`. */
+  hostTopicDraft: string;
   matchResult: MatchFinishedPayload | null;
   hud: HudSnapshot;
   mouseLocked: boolean;
@@ -196,6 +198,7 @@ interface GameStore {
   setSelectedSkinId: (skinId: string) => void;
   setSocketConnected: (connected: boolean) => void;
   setRoomState: (room: RoomStatePayload | null) => void;
+  setHostTopicDraft: (topic: string) => void;
   setMatchResult: (res: MatchFinishedPayload | null) => void;
   updateHud: (partial: Partial<HudSnapshot>) => void;
   setPerfTelemetry: (telemetry: PerformanceTelemetry) => void;
@@ -251,6 +254,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
   selectedSkinId: COSMETIC_SKINS[0].id,
   socketConnected: false,
   roomState: null,
+  hostTopicDraft: '',
   matchResult: null,
   hud: initialHud, mouseLocked: false,
   killFeed: [],
@@ -286,7 +290,9 @@ export const useGameStore = create<GameStore>((set, get) => ({
     })),
 
   setSocketConnected: (connected) => set({ socketConnected: connected }),
-  setRoomState: (roomState) => set({ roomState }),
+  setRoomState: (roomState) =>
+    set(roomState ? { roomState } : { roomState: null, hostTopicDraft: '' }),
+  setHostTopicDraft: (hostTopicDraft) => set({ hostTopicDraft }),
   setMatchResult: (matchResult) => set({ matchResult }),
 
   updateHud: (partial) =>

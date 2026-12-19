@@ -30,6 +30,7 @@ import {
   verifyBearerToken,
 } from './server/auth/authService';
 import { RoomManager } from './server/game/roomManager';
+import { validateTopicInput } from './shared/rules';
 import type { CoreAbilityId, LeaderboardTab, MatchPlayerResult, QuestionCategory } from './shared/types';
 
 // Simple in-memory sliding-window rate limiter per IP / socket
@@ -327,6 +328,7 @@ async function bootstrap() {
     mode: z.enum(['competitive', 'training']).default('competitive'),
     botCount: z.number().int().min(1).max(7).optional(),
     skinId: z.string().max(40).optional(),
+    topic: z.string().max(200).optional(),
   });
 
   const joinRoomSchema = z.object({
@@ -360,6 +362,11 @@ async function bootstrap() {
         cb?.({ ok: false, error: 'Parámetros de sala inválidos.' });
         return;
       }
+      const topicCheck = validateTopicInput(parsed.data.topic);
+      if (!topicCheck.ok) {
+        cb?.({ ok: false, error: topicCheck.error });
+        return;
+      }
       const room = roomManager.createRoom({
         socket,
         playerId: session.playerId,
@@ -367,8 +374,11 @@ async function bootstrap() {
         skinId: parsed.data.skinId || session.skinId,
         mode: parsed.data.mode,
         botCount: parsed.data.botCount,
+        topic: topicCheck.topic || undefined,
       });
       cb?.({ ok: true, roomCode: room.roomCode });
+      // Generation starts only after the ack so room creation is never delayed.
+      roomManager.startTopicGeneration(room);
     });
 
     socket.on('room:quick_play', (raw, cb) => {

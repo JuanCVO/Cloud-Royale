@@ -6,6 +6,7 @@ import type {
   CosmeticSkin,
   QuestionCategory,
   QuestionDifficulty,
+  QuestionRecord,
   StormState,
 } from './types';
 import { WORLD_HEIGHT, WORLD_WIDTH } from './mapData';
@@ -315,6 +316,151 @@ export function generateRoomCode(): string {
     code += chars[Math.floor(Math.random() * chars.length)];
   }
   return code;
+}
+
+// ---------------------------------------------------------------------------
+// Salas por tema (preguntas generadas con Amazon Bedrock antes de la partida)
+// ---------------------------------------------------------------------------
+
+export const TOPIC_MIN_LENGTH = 3;
+export const TOPIC_MAX_LENGTH = 40;
+export const TOPIC_PROMPT_DELIMITER = '<<<TEMA>>>';
+export const TOPIC_QUESTIONS_REQUESTED = 24;
+export const TOPIC_MIN_VALID_QUESTIONS = 8;
+export const TOPIC_GENERATION_TIMEOUT_MS = 20_000;
+
+const TOPIC_QUESTION_MAX_TEXT = 90;
+const TOPIC_OPTION_MAX_LENGTH = 40;
+const TOPIC_OPTION_COUNT = 3;
+
+export interface RawTopicQuestion {
+  questionText: string;
+  options: string[];
+  correctAnswer: string;
+  explanation: string;
+}
+
+/** Quita control, saltos de línea, espacios repetidos y el delimitador. Idempotente. */
+export function cleanTopic(raw: string): string {
+  let current = String(raw ?? '');
+  for (;;) {
+    const next = current
+      .replace(/[\u0000-\u001F\u007F-\u009F\u2028\u2029]/g, ' ')
+      .split(TOPIC_PROMPT_DELIMITER)
+      .join('')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (next === current) return next;
+    current = next;
+  }
+}
+
+export function validateTopicInput(
+  raw: unknown
+): { ok: true; topic: string } | { ok: false; error: string } {
+  if (raw === undefined || raw === null) return { ok: true, topic: '' };
+  if (typeof raw !== 'string') {
+    return { ok: false, error: `El tema debe tener entre ${TOPIC_MIN_LENGTH} y ${TOPIC_MAX_LENGTH} caracteres` };
+  }
+  const topic = cleanTopic(raw);
+  if (topic.length === 0) return { ok: true, topic: '' };
+  if (topic.length < TOPIC_MIN_LENGTH || topic.length > TOPIC_MAX_LENGTH) {
+    return { ok: false, error: `El tema debe tener entre ${TOPIC_MIN_LENGTH} y ${TOPIC_MAX_LENGTH} caracteres` };
+  }
+  return { ok: true, topic };
+}
+
+export function isValidTopicQuestion(c: unknown): c is RawTopicQuestion {
+  if (!c || typeof c !== 'object') return false;
+  const q = c as Record<string, unknown>;
+  if (typeof q.questionText !== 'string' || q.questionText.trim().length === 0) return false;
+  if (q.questionText.length > TOPIC_QUESTION_MAX_TEXT) return false;
+  if (typeof q.explanation !== 'string' || q.explanation.trim().length === 0) return false;
+  if (typeof q.correctAnswer !== 'string') return false;
+  if (!Array.isArray(q.options) || q.options.length !== TOPIC_OPTION_COUNT) return false;
+  const options = q.options as unknown[];
+  for (const o of options) {
+    if (typeof o !== 'string' || o.trim().length === 0 || o.length > TOPIC_OPTION_MAX_LENGTH) return false;
+  }
+  if (new Set(options).size !== TOPIC_OPTION_COUNT) return false;
+  return options.filter(o => o === q.correctAnswer).length === 1;
+}
+
+export function normalizeQuestionKey(text: string): string {
+  return String(text ?? '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim();
+}
+
+/** Conserva la primera aparición de cada clave normalizada, en orden. */
+export function dedupeTopicQuestions<T extends { questionText: string }>(list: T[]): T[] {
+  const seen = new Set<string>();
+  const out: T[] = [];
+  for (const item of list) {
+    const key = normalizeQuestionKey(item.questionText);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(item);
+  }
+  return out;
+}
+
+function defaultShuffle<T>(items: T[]): T[] {
+  const arr = items.slice();
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+export function buildTopicQuestion(
+  raw: RawTopicQuestion,
+  topicName: string,
+  roomCode: string,
+  index: number,
+  shuffle: <T>(items: T[]) => T[] = defaultShuffle
+): QuestionRecord {
+  return {
+    id: `tema-${roomCode}-${index}`,
+    category: 'math_logic',
+    subcategory: 'tema',
+    difficulty: 'easy',
+    questionType: 'multiple_choice',
+    questionText: raw.questionText,
+    options: shuffle(raw.options.slice()),
+    correctAnswer: raw.correctAnswer,
+    explanation: raw.explanation,
+    sourceUrl: '',
+    timeLimit: 15,
+    energyReward: 10,
+    validated: true,
+    active: true,
+    topicName,
+    generatedBy: 'amazon-bedrock',
+  };
+}
+
+export function decideTopicOutcome(validCount: number): 'ready' | 'bank' {
+  return validCount >= TOPIC_MIN_VALID_QUESTIONS ? 'ready' : 'bank';
+}
+
+/** Elige una pregunta no vista de la reserva; null si no queda ninguna. Determinista según `seed`. */
+export function pickTopicQuestion(
+  pool: QuestionRecord[],
+  excludeIds: Set<string>,
+  seed: number
+): QuestionRecord | null {
+  const available = pool.filter(q => !excludeIds.has(q.id));
+  if (available.length === 0) return null;
+  let t = (seed | 0) + 0x6d2b79f5;
+  t = Math.imul(t ^ (t >>> 15), t | 1);
+  t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+  const r = ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  return available[Math.floor(r * available.length)];
 }
 
 export function normalizeMoveVector(dx: number, dy: number): { nx: number; ny: number } {

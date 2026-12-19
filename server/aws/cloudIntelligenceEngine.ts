@@ -50,6 +50,32 @@ function getClient(): BedrockRuntimeClient | null {
   return bedrockClient;
 }
 
+/** Shared Bedrock client (null when AWS_REGION or BEDROCK_MODEL_ID are missing). */
+export function getBedrockClient(): BedrockRuntimeClient | null {
+  return getClient();
+}
+
+const ROOM_TOPIC_LABEL = 'Tema de la sala';
+
+/**
+ * Replaces every key outside TOPIC_LABELS (e.g. user-written room topics) with a
+ * fixed label, merging counts, so user text never reaches the Bedrock prompt.
+ */
+function sanitizeCategoryBreakdown(
+  breakdown: MatchPlayerResult['categoryBreakdown'] | undefined
+): Record<string, { correct: number; total: number }> {
+  const out: Record<string, { correct: number; total: number }> = {};
+  for (const [key, value] of Object.entries(breakdown || {})) {
+    const safeKey = Object.prototype.hasOwnProperty.call(TOPIC_LABELS, key) ? key : ROOM_TOPIC_LABEL;
+    const prev = out[safeKey] ?? { correct: 0, total: 0 };
+    out[safeKey] = {
+      correct: prev.correct + (value?.correct ?? 0),
+      total: prev.total + (value?.total ?? 0),
+    };
+  }
+  return out;
+}
+
 /**
  * Cloud Intelligence Engine:
  * Uses Amazon Bedrock via AWS SDK v3 for post-match reports, training scenarios,
@@ -61,7 +87,8 @@ export async function generatePostMatchReport(
   const cfg = getBedrockConfig();
   const client = getClient();
 
-  const breakdownEntries = Object.entries(playerResult.categoryBreakdown || {});
+  const safeBreakdown = sanitizeCategoryBreakdown(playerResult.categoryBreakdown);
+  const breakdownEntries = Object.entries(safeBreakdown);
   const strongCats = breakdownEntries
     .filter(([, v]) => v.total > 0 && v.correct / v.total >= 0.7)
     .map(([k]) => CATEGORY_LABELS[k] || k);
@@ -77,7 +104,7 @@ export async function generatePostMatchReport(
         'Analiza el rendimiento de un jugador tras una partida y devuelve EXCLUSIVAMENTE un objeto JSON válido con las claves:',
         '{"summary": string, "strengths": string[], "weaknesses": string[], "recommendedPath": string[], "certificationTip": string}',
         `Datos del jugador: Posición #${playerResult.finalPosition}, Eliminaciones: ${playerResult.kills}, Puntaje: ${playerResult.score}, Correctas: ${playerResult.correctAnswers}, Incorrectas: ${playerResult.incorrectAnswers}, Precisión: ${playerResult.accuracy}%, Supervivencia: ${playerResult.survivalTimeSec}s.`,
-        `Desglose por categoría: ${JSON.stringify(playerResult.categoryBreakdown)}.`,
+        `Desglose por categoría: ${JSON.stringify(safeBreakdown)}.`,
         'Responde en español técnico claro, conciso y accionable para certificaciones AWS (Cloud Practitioner / Solutions Architect).',
       ].join('\n');
 

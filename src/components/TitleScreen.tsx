@@ -26,6 +26,8 @@ export function TitleScreen() {
   const [error, setError] = useState(invite.kind === 'invalid' ? 'El enlace de la sala no es válido.' : '');
   const [rejected, setRejected] = useState(false);
   const [code, setCode] = useState(invite.kind === 'valid' ? invite.code : '');
+  const [topic, setTopic] = useState('');
+  const setHostTopicDraft = useGameStore(s => s.setHostTopicDraft);
 
   useEffect(() => {
     if (invite.kind === 'invalid') {
@@ -51,8 +53,9 @@ export function TitleScreen() {
       if (action === 'practice') return setScreen('training_setup');
       const reply = await (action === 'solo' ? emitCreateRoom({ mode: 'training', botCount: 5, skinId })
         : action === 'online' ? emitQuickPlay(skinId)
-        : action === 'create' ? emitCreateRoom({ mode: 'competitive', skinId })
+        : action === 'create' ? emitCreateRoom({ mode: 'competitive', skinId, ...(topic.trim() ? { topic: topic.trim() } : {}) })
         : emitJoinRoom(code.trim(), skinId));
+      if (action === 'create') setHostTopicDraft(reply.ok ? topic.trim() : '');
       if (!reply.ok) {
         setError(reply.error ?? 'No se pudo iniciar la partida.');
         if (action === 'join') setRejected(true);
@@ -144,6 +147,13 @@ export function TitleScreen() {
                   {mode === 'solo' ? <Bot/> : <Users/>}{mode === 'solo' ? '5 bots' : 'En línea'} <ChevronDown/>
                 </button>
               </div>
+              <label className="topic-field">
+                <span>Tema de la partida (opcional)</span>
+                <input aria-label="Tema de la partida (opcional)" aria-describedby="topic-help" value={topic}
+                  onChange={e => setTopic(e.target.value)} maxLength={40} autoComplete="off"
+                  onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); void act('create'); } }} />
+                <small id="topic-help">Déjalo vacío para jugar con el banco del juego</small>
+              </label>
               <div className="room-actions">
                 <button type="button" disabled={!!busy} onClick={() => act('create')}><Plus/>Crear sala</button>
                 <button type="button" disabled={!!busy} onClick={() => {setError(''); setModal('join');}}><KeyRound/>Unirse con código</button>

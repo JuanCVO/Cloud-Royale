@@ -17,6 +17,7 @@ export function LobbyScreen() {
   const selectedSkinId = useGameStore((s) => s.selectedSkinId);
   const setSelectedSkinId = useGameStore((s) => s.setSelectedSkinId);
   const setScreen = useGameStore((s) => s.setScreen);
+  const hostTopicDraft = useGameStore((s) => s.hostTopicDraft);
 
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
@@ -36,6 +37,15 @@ export function LobbyScreen() {
 
   const me = room.players.find((p) => p.id === user?.id);
   const isHost = room.hostId === user?.id;
+  const topic = room.topic;
+  const isPreparing = topic?.status === 'preparing';
+  const draftTopic = hostTopicDraft.trim();
+  const topicTitle =
+    topic?.status === 'preparing'
+      ? isHost && draftTopic
+        ? draftTopic
+        : null
+      : topic?.name ?? null;
 
   const handleStart = async () => {
     setErrorMsg(null);
@@ -98,6 +108,28 @@ export function LobbyScreen() {
           </div>
         )}
 
+        {topic && (
+          <div
+            data-testid="lobby-topic-status"
+            className="rounded-xl bg-[#0E172A] border border-[#00F5FF]/40 p-4 text-sm text-white"
+          >
+            {topic.status === 'preparing' && (
+              <p>
+                Preparando preguntas…
+                {topicTitle && <span className="text-slate-300"> Tema: {topicTitle}</span>}
+              </p>
+            )}
+            {topic.status === 'ready' && (
+              <p>
+                Preguntas listas: {topic.questionCount ?? 0}
+                {topicTitle && <span className="text-slate-300"> · Tema: {topicTitle}</span>}
+              </p>
+            )}
+            {topic.status === 'bank' && (
+              <p>{topic.notice ?? 'Jugaremos con el banco del juego.'}</p>
+            )}
+          </div>
+        )}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Connected Players Grid */}
           <section className="lg:col-span-2 rounded-xl bg-[#0C1426] border border-slate-800 p-5 space-y-4">
@@ -186,7 +218,7 @@ export function LobbyScreen() {
                 <button
                   type="button"
                   onClick={handleStart}
-                  disabled={room.status === 'countdown'}
+                  disabled={room.status === 'countdown' || isPreparing}
                   className="w-full py-3 px-4 rounded-lg bg-[#FF9900] hover:bg-[#FFB84D] text-[#080D19] font-display font-bold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-50"
                 >
                   <Play className="w-4 h-4" />

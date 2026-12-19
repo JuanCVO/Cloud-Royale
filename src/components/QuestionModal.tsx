@@ -96,7 +96,7 @@ function Challenge({ q }: { q: ActiveQuestion }) {
         <div className="duel-clock"><div style={{ width: (100 * left / q.timeLimit) + '%', background: left <= 3 ? '#ff646c' : '#3de5ff' }} /></div>
         <div className="duel-content">
           <div className="duel-meta">
-            <span>{TOPIC_LABELS[q.category]}</span>
+            <span>{q.topicName ? q.topicName + ' · Creada con Amazon Bedrock' : TOPIC_LABELS[q.category]}</span>
             {!result && <strong><Clock3 size={17} /> {Math.ceil(left)} s</strong>}
           </div>
           <h2>{q.questionText}</h2>

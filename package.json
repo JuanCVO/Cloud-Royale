@@ -11,7 +11,7 @@
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
     "test:network": "tsx server/game/smoke.ts",
-    "test": "tsx --test shared/rules.test.ts server/game/roomManager.test.ts Skin/src/character/animationMath.test.ts src/game3d/kestrel.test.ts src/game3d/arena.test.ts src/net/roomLink.test.ts"
+    "test": "tsx --test shared/rules.test.ts server/game/roomManager.test.ts server/game/spendLimiter.test.ts server/game/topicRooms.test.ts server/aws/topicQuestionGenerator.test.ts Skin/src/character/animationMath.test.ts src/game3d/kestrel.test.ts src/game3d/arena.test.ts src/net/roomLink.test.ts"
   },
   "dependencies": {
     "@aws-sdk/client-bedrock-runtime": "^3.1190.0",

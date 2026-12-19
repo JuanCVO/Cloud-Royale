@@ -27,6 +27,10 @@ import {
   getQuestionPoints,
   isOutsideStorm,
   normalizeMoveVector,
+  TOPIC_GENERATION_TIMEOUT_MS,
+  TOPIC_QUESTIONS_REQUESTED,
+  decideTopicOutcome,
+  pickTopicQuestion,
 } from '../../shared/rules';
 import {
   gradeQuestionAnswer,
@@ -48,9 +52,12 @@ import type {
   QuestionRecord,
   RoomStatePayload,
   RoomStatus,
+  RoomTopicStatus,
 } from '../../shared/types';
 import { persistCompetitiveMatchResult } from '../db/client';
 import { logStructured, publishCloudWatchMetric } from '../aws/cloudwatch';
+import { createBedrockTopicGenerator, type GenerationResult, type TopicQuestionGenerator } from '../aws/topicQuestionGenerator';
+import { SpendLimiter } from './spendLimiter';
 
 interface Attempt {
   id: string;
@@ -136,6 +143,16 @@ interface GameRoom {
   }>;
   eliminationOrder: string[];
   matchPersisted: boolean;
+  topic?: {
+    name: string;
+    status: RoomTopicStatus;
+    questions: QuestionRecord[];
+    notice: string | null;
+    nameHidden: boolean;
+    generationId: string;
+    abort: AbortController;
+    timeoutTimer?: NodeJS.Timeout;
+  };
   countdownTimer?: NodeJS.Timeout;
   tickTimer?: NodeJS.Timeout;
 }
@@ -154,14 +171,38 @@ const BOT_NAMES = [
   '[BOT] Aurora-SQL',
 ];
 
+const TOPIC_NOTICES = {
+  tooFew: 'No pudimos preparar suficientes preguntas sobre ese tema. Jugaremos con el banco del juego.',
+  rejected: 'Ese tema no está disponible. Jugaremos con el banco del juego.',
+  unavailable: 'No pudimos preparar las preguntas a tiempo. Jugaremos con el banco del juego.',
+  player: 'Has creado varias salas con tema en poco tiempo. Jugaremos con el banco del juego.',
+  global: 'Hoy hay muchas salas con tema. Jugaremos con el banco del juego.',
+} as const;
+
+export interface RoomManagerOptions {
+  questionGenerator?: TopicQuestionGenerator;
+  spendLimiter?: SpendLimiter;
+  topicTimeoutMs?: number;
+  publishMetric?: typeof publishCloudWatchMetric;
+}
+
 export class RoomManager {
   readonly results = new SessionResults();
   private io: Server;
   private rooms = new Map<string, GameRoom>();
   private socketToRoom = new Map<string, { roomCode: string; playerId: string }>();
 
-  constructor(io: Server) {
+  private readonly questionGenerator: TopicQuestionGenerator;
+  private readonly spendLimiter: SpendLimiter;
+  private readonly topicTimeoutMs: number;
+  private readonly publishMetric: typeof publishCloudWatchMetric;
+
+  constructor(io: Server, options: RoomManagerOptions = {}) {
     this.io = io;
+    this.questionGenerator = options.questionGenerator ?? createBedrockTopicGenerator();
+    this.spendLimiter = options.spendLimiter ?? new SpendLimiter();
+    this.topicTimeoutMs = options.topicTimeoutMs ?? TOPIC_GENERATION_TIMEOUT_MS;
+    this.publishMetric = options.publishMetric ?? publishCloudWatchMetric;
   }
 
   public getStats() {
@@ -190,7 +231,12 @@ export class RoomManager {
       mode: MatchMode;
     }> = [];
     for (const room of this.rooms.values()) {
-      if (room.mode === 'competitive' && room.status === 'waiting' && room.players.size < room.maxPlayers) {
+      if (
+        room.mode === 'competitive' &&
+        !room.topic &&
+        room.status === 'waiting' &&
+        room.players.size < room.maxPlayers
+      ) {
         const host = room.players.get(room.hostId);
         list.push({
           roomCode: room.roomCode,
@@ -267,6 +313,7 @@ export class RoomManager {
     skinId: string;
     mode: MatchMode;
     botCount?: number;
+    topic?: string;
   }): GameRoom {
     this.leaveCurrentRoom(params.socket);
 
@@ -293,6 +340,20 @@ export class RoomManager {
       eliminationOrder: [],
       matchPersisted: false,
     };
+
+    // Topic is ignored in training and when empty. The topic is already cleaned by the caller.
+    const topicName = params.mode === 'training' ? '' : (params.topic ?? '').trim();
+    if (topicName) {
+      room.topic = {
+        name: topicName,
+        status: 'preparing',
+        questions: [],
+        notice: null,
+        nameHidden: false,
+        generationId: crypto.randomUUID(),
+        abort: new AbortController(),
+      };
+    }
 
     const host = this.createPlayerEntity({
       id: params.playerId,
@@ -332,6 +393,128 @@ export class RoomManager {
     }
 
     return room;
+  }
+
+  /**
+   * Generates the topic question pool in the background. Called by server.ts after the
+   * room:create ack. Always settles the room as `ready` or `bank` within the timeout.
+   */
+  public startTopicGeneration(room: GameRoom): void {
+    const topic = room.topic;
+    if (!topic || topic.status !== 'preparing') return;
+
+    const generationId = topic.generationId;
+    const startedAt = Date.now();
+    let timer: NodeJS.Timeout | null = null;
+
+    const isCurrent = (): boolean =>
+      this.rooms.get(room.roomCode) === room &&
+      room.topic === topic &&
+      topic.generationId === generationId &&
+      topic.status === 'preparing';
+
+    const publish = (name: string, value: number, unit?: 'Count' | 'Milliseconds'): void => {
+      try {
+        void Promise.resolve(this.publishMetric(name, value, unit)).catch((err) => {
+          logStructured('warn', 'topic_metric_failed', {
+            roomCode: room.roomCode,
+            metricName: name,
+            message: err instanceof Error ? err.message : 'Unknown error',
+          });
+        });
+      } catch (err) {
+        logStructured('warn', 'topic_metric_failed', {
+          roomCode: room.roomCode,
+          metricName: name,
+          message: err instanceof Error ? err.message : 'Unknown error',
+        });
+      }
+    };
+
+    const settle = (
+      status: 'ready' | 'bank',
+      notice: string | null,
+      extra: { questions?: QuestionRecord[]; nameHidden?: boolean; discarded?: number } = {}
+    ): void => {
+      if (timer) {
+        clearTimeout(timer);
+        timer = null;
+      }
+      topic.timeoutTimer = undefined;
+      topic.status = status;
+      topic.notice = status === 'bank' ? notice : null;
+      topic.questions = status === 'ready' ? extra.questions ?? [] : [];
+      topic.nameHidden = Boolean(extra.nameHidden);
+      const durationMs = Date.now() - startedAt;
+      logStructured('info', 'topic_generation_settled', {
+        roomCode: room.roomCode,
+        status,
+        questionCount: topic.questions.length,
+        durationMs,
+      });
+      if (status === 'ready') publish('TopicRoomsGenerated', 1);
+      publish('TopicGenerationMs', durationMs, 'Milliseconds');
+      publish('TopicQuestionsDiscarded', extra.discarded ?? 0);
+      this.emitRoomState(room);
+    };
+
+    const limit = this.spendLimiter.tryAcquire(room.hostId);
+    if (limit === 'player') {
+      settle('bank', TOPIC_NOTICES.player);
+      return;
+    }
+    if (limit === 'global') {
+      settle('bank', TOPIC_NOTICES.global);
+      return;
+    }
+
+    timer = setTimeout(() => {
+      timer = null;
+      topic.timeoutTimer = undefined;
+      if (!isCurrent()) return;
+      topic.abort.abort();
+      settle('bank', TOPIC_NOTICES.unavailable);
+    }, this.topicTimeoutMs);
+    topic.timeoutTimer = timer;
+
+    void (async () => {
+      let result: GenerationResult;
+      try {
+        result = await this.questionGenerator({
+          topic: topic.name,
+          roomCode: room.roomCode,
+          count: TOPIC_QUESTIONS_REQUESTED,
+          signal: topic.abort.signal,
+        });
+      } catch (err) {
+        logStructured('warn', 'topic_generation_failed', {
+          roomCode: room.roomCode,
+          message: err instanceof Error ? err.message : 'Unknown error',
+        });
+        result = { status: 'unavailable', reason: 'error', calledBedrock: true };
+      }
+
+      if (!isCurrent()) {
+        // Room closed, timed out or superseded: drop the result silently.
+        if (timer) {
+          clearTimeout(timer);
+          timer = null;
+        }
+        return;
+      }
+
+      if (result.status === 'rejected') {
+        settle('bank', TOPIC_NOTICES.rejected, { nameHidden: true });
+      } else if (result.status === 'ok') {
+        if (decideTopicOutcome(result.questions.length) === 'ready') {
+          settle('ready', null, { questions: result.questions, discarded: result.discarded });
+        } else {
+          settle('bank', TOPIC_NOTICES.tooFew, { discarded: result.discarded });
+        }
+      } else {
+        settle('bank', TOPIC_NOTICES.unavailable);
+      }
+    })();
   }
 
   public joinRoom(params: {
@@ -407,6 +590,7 @@ export class RoomManager {
     for (const room of this.rooms.values()) {
       if (
         room.mode === 'competitive' &&
+        !room.topic &&
         room.status === 'waiting' &&
         room.players.size < room.maxPlayers &&
         !room.players.has(params.playerId)
@@ -451,6 +635,9 @@ export class RoomManager {
     }
     if (room.status !== 'waiting') {
       return { ok: false, error: 'La partida ya se está iniciando.' };
+    }
+    if (room.topic?.status === 'preparing') {
+      return { ok: false, error: 'Estamos preparando las preguntas. Espera unos segundos' };
     }
     if (room.mode === 'competitive' && room.players.size < 2) {
       return {
@@ -656,7 +843,11 @@ export class RoomManager {
     return false;
   }
 
-  private pickQuestion(x: number, y: number, excludeIds: Set<string>): QuestionRecord {
+  private pickQuestion(room: GameRoom, x: number, y: number, excludeIds: Set<string>): QuestionRecord {
+    if (room.topic?.status === 'ready') {
+      const topicQuestion = pickTopicQuestion(room.topic.questions, excludeIds, crypto.randomInt(1_000_000));
+      if (topicQuestion) return topicQuestion;
+    }
     return selectDuelQuestion({
       category: Math.random() < 0.5 ? getRegionAt(x, y).category : 'mixed',
       excludeIds,
@@ -676,7 +867,7 @@ export class RoomManager {
     const reward = chestReward(player, node.rare);
     if (!reward.hp && !reward.shield && !reward.energy) return;
 
-    const question = this.pickQuestion(node.x, node.y, player.askedQuestionIds);
+    const question = this.pickQuestion(room, node.x, node.y, player.askedQuestionIds);
     const id = crypto.randomUUID();
     player.chest = { id, node, question, startedAt: now, expiresAt: now + question.timeLimit * 1000 };
     player.lastChestId = node.id;
@@ -771,7 +962,7 @@ export class RoomManager {
         for (const p of players) p.seeksPlayer = false;
       }
       const asked = new Set([...a.askedQuestionIds, ...b.askedQuestionIds]);
-      const question = this.pickQuestion((a.x + b.x) / 2, (a.y + b.y) / 2, asked);
+      const question = this.pickQuestion(room, (a.x + b.x) / 2, (a.y + b.y) / 2, asked);
       const duel: Duel = {
         id: crypto.randomUUID(), pair: [a, b], question, startedAt: now,
         expiresAt: now + question.timeLimit * 1000, answered: new Set(),
@@ -823,7 +1014,7 @@ export class RoomManager {
     } else {
       player.incorrectAnswers++;
     }
-    this.recordCategoryOutcome(player, question.category, correct);
+    this.recordCategoryOutcome(player, question.topicName ?? question.category, correct);
     room.attemptsLog.push({
       playerId: player.id, questionId: question.id, category: question.category,
       isCorrect: correct, responseTimeMs: Math.max(0, now - attempt.startedAt),
@@ -935,6 +1126,16 @@ export class RoomManager {
   private destroyRoom(room: GameRoom): void {
     if (room.countdownTimer) clearInterval(room.countdownTimer);
     if (room.tickTimer) clearInterval(room.tickTimer);
+    if (room.topic) {
+      // Cancel any in-flight generation: abort the call, drop the timeout and
+      // invalidate the generation id so late results are discarded (Req 14.1-14.3).
+      if (room.topic.timeoutTimer) {
+        clearTimeout(room.topic.timeoutTimer);
+        room.topic.timeoutTimer = undefined;
+      }
+      room.topic.abort.abort();
+      room.topic.generationId = crypto.randomUUID();
+    }
     this.rooms.delete(room.roomCode);
     logStructured('info', 'room_destroyed', { roomCode: room.roomCode });
   }
@@ -957,6 +1158,15 @@ export class RoomManager {
         connected: p.connected,
       })),
     };
+    if (room.topic) {
+      const t = room.topic;
+      payload.topic = {
+        status: t.status,
+        name: t.status === 'preparing' || t.nameHidden ? null : t.name,
+        questionCount: t.status === 'ready' ? t.questions.length : null,
+        notice: t.notice,
+      };
+    }
     this.io.to(room.roomCode).emit('room:state', payload);
   }
 
@@ -1290,10 +1500,12 @@ export class RoomManager {
 
     standings.sort((a, b) => a.finalPosition - b.finalPosition);
 
-    this.results.record(room.mode, standings, endedAt);
+    // Topic rooms (including those that fell back to the bank) never count for ranking.
+    const countsForRanking = !room.topic;
+    if (countsForRanking) this.results.record(room.mode, standings, endedAt);
     let persistedToNeon = false;
     // CRITICAL RULE: Training mode with bots NEVER modifies competitive Neon leaderboard!
-    if (room.mode === 'competitive' && !room.matchPersisted) {
+    if (countsForRanking && room.mode === 'competitive' && !room.matchPersisted) {
       room.matchPersisted = true;
       persistedToNeon = await persistCompetitiveMatchResult({
         matchId: room.matchId,
@@ -1316,6 +1528,7 @@ export class RoomManager {
       winnerId: winner?.id ?? null,
       winnerName: winner?.username ?? 'Sin superviviente',
       persistedToNeon,
+      ...(countsForRanking ? {} : { countsForRanking: false }),
       standings,
     };
 

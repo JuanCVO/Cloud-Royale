@@ -1,0 +1,709 @@
+{
+  "pbtResults": {
+    "1.4 Escribir la prueba de la propiedad 1 en `shared/rules.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1797717619637
+    },
+    "1.8 Escribir la prueba de la propiedad 5 en `shared/rules.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1797717680980
+    },
+    "1.7 Escribir la prueba de la propiedad 4 en `shared/rules.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1797717681987
+    },
+    "1.9 Escribir la prueba de la propiedad 6 en `shared/rules.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1797717684382
+    },
+    "1.5 Escribir la prueba de la propiedad 2 en `shared/rules.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1797717687569
+    },
+    "1.10 Escribir la prueba de la propiedad 8 en `shared/rules.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1797717709028
+    },
+    "5.7 Crear `server/game/topicRooms.test.ts` con las pruebas de preparación y añadirlo al script `test`": {
+      "status": "passed",
+      "lastRunTimestamp": 1797718151523
+    }
+  },
+  "executionHistory": {
+    "1.1 Añadir los tipos opcionales a `shared/types.ts`": [
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717396195
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717408359
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717525427
+      }
+    ],
+    "1.2 Implementar en `shared/rules.ts` las constantes y funciones puras del tema": [
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717396637
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717530308
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717580624
+      }
+    ],
+    "1.3 Actualizar `toClientQuestion()` en `shared/questionBank.ts`": [
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717396937
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717532148
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717581315
+      }
+    ],
+    "1.4 Escribir la prueba de la propiedad 1 en `shared/rules.test.ts`": [
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717397227
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717588145
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717626994
+      }
+    ],
+    "1.5 Escribir la prueba de la propiedad 2 en `shared/rules.test.ts`": [
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717397375
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717633116
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717715630
+      }
+    ],
+    "1.6 Escribir la prueba de la propiedad 3 en `shared/rules.test.ts`": [
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717397535
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717635368
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717716436
+      }
+    ],
+    "1.7 Escribir la prueba de la propiedad 4 en `shared/rules.test.ts`": [
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717397706
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717637807
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717717323
+      }
+    ],
+    "1.8 Escribir la prueba de la propiedad 5 en `shared/rules.test.ts`": [
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717397881
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717639245
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717718199
+      }
+    ],
+    "1.9 Escribir la prueba de la propiedad 6 en `shared/rules.test.ts`": [
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717398053
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717641404
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717718850
+      }
+    ],
+    "1.10 Escribir la prueba de la propiedad 8 en `shared/rules.test.ts`": [
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717398225
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717677375
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717719522
+      }
+    ],
+    "2.1 Crear `server/game/spendLimiter.ts`": [
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717398383
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717590310
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717627856
+      }
+    ],
+    "2.2 Escribir `server/game/spendLimiter.test.ts` y añadirlo al script `test` de `package.json`": [
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717398549
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717724462
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717791560
+      }
+    ],
+    "3. Punto de control: reglas y límites": [
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717398734
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717797805
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717870957
+      }
+    ],
+    "4.1 Preparar `cloudIntelligenceEngine.ts`": [
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717398933
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717592086
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717628352
+      }
+    ],
+    "4.2 Crear `server/aws/topicQuestionGenerator.ts`": [
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717399099
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717727374
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717792310
+      }
+    ],
+    "4.3 Escribir `server/aws/topicQuestionGenerator.test.ts` y añadirlo al script `test`": [
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717399270
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717800338
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717871659
+      }
+    ],
+    "5.1 Añadir las opciones del constructor y el estado del tema": [
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717399435
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717729887
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717792898
+      }
+    ],
+    "5.2 Implementar `createRoom({ topic })` y `startTopicGeneration()`": [
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717399603
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717803346
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717872321
+      }
+    ],
+    "5.3 Bloquear el inicio y limitar el acceso": [
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717399766
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717875927
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717904628
+      }
+    ],
+    "5.4 Elegir las preguntas del tema en `pickQuestion()`": [
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717399948
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717908299
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717977605
+      }
+    ],
+    "5.5 Excluir las salas con tema de la clasificación en `finishMatch()`": [
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717400229
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717981334
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797718013220
+      }
+    ],
+    "5.6 Cancelar la generación al cerrar la sala": [
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717400463
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797718017272
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797718073482
+      }
+    ],
+    "5.7 Crear `server/game/topicRooms.test.ts` con las pruebas de preparación y añadirlo al script `test`": [
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717400638
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797718078615
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797718161666
+      }
+    ],
+    "5.8 Añadir a `topicRooms.test.ts` las pruebas de partida": [
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717400816
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797718166511
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797718340476
+      }
+    ],
+    "6.1 Añadir el tema a `room:create`": [
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717400965
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797718081171
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797718160617
+      }
+    ],
+    "7.1 Enviar el tema desde el cliente": [
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717401109
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797718082862
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797718159725
+      }
+    ],
+    "7.2 Añadir el campo del tema en `TitleScreen.tsx`": [
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717401268
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797718169314
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797718341190
+      }
+    ],
+    "7.3 Mostrar el estado del tema en `LobbyScreen.tsx`": [
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717401423
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797718171831
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797718339596
+      }
+    ],
+    "7.4 Etiquetar las preguntas en `QuestionModal.tsx`": [
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717401574
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797718173767
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797718338914
+      }
+    ],
+    "7.5 Indicar en `ResultsScreen.tsx` que la partida no suma": [
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717401739
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797718175242
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797718338062
+      }
+    ],
+    "8. Punto de control: servidor y cliente": [
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717401892
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797718345847
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797718381411
+      }
+    ],
+    "9.1 Actualizar `README.md` y `docs/ARCHITECTURE.md`": [
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717402033
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797718347668
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797718380650
+      }
+    ],
+    "10.1 Ejecutar `npm test`, `npm run lint`, `npm run build` y `npm run test:network`": [
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717402182
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797718388910
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797718500386
+      }
+    ],
+    "10.2 Comprobar a mano los criterios de terminado": [
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717402324
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797718505721
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797718609462
+      }
+    ],
+    "11.1 Implementar `verifyAnswers()` en `topicQuestionGenerator.ts`": [
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717402483
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797718615080
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797718663388
+      }
+    ],
+    "11.2 Probar la verificación cruzada": [
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717402636
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797718668193
+      },
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797718773399
+      }
+    ],
+    "1. Tipos y reglas puras compartidas": [
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717719881
+      }
+    ],
+    "2. Límites de gasto": [
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717791897
+      }
+    ],
+    "4. Generador de preguntas con Amazon Bedrock": [
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797717872008
+      }
+    ],
+    "6. Conexión en `server.ts`": [
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797718161060
+      }
+    ],
+    "5. Sala con tema en `RoomManager`": [
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797718340711
+      }
+    ],
+    "7. Interfaz del cliente en español": [
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797718341408
+      }
+    ],
+    "9. Documentación": [
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797718381028
+      }
+    ],
+    "10. Verificación final": [
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797718609676
+      }
+    ],
+    "11. Verificación cruzada de respuestas (opcional)": [
+      {
+        "executionId": "f9bf1e82-4a03-422e-972e-3e6a20004a6d",
+        "chatSessionId": "sess_5f8a281f-c231-4b3f-ae1d-dbee14fe3497",
+        "timestamp": 1797718773889
+      }
+    ]
+  }
+}

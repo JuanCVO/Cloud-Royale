@@ -24,6 +24,17 @@ Abre [localhost:3000](http://localhost:3000). El servidor incluye la página, la
 - **Crear sala** genera un código de seis caracteres. En otra pestaña usa otro nombre, pulsa **Unirse con código** y marca que estás listo. El anfitrión puede iniciar la partida cuando todos estén listos.
 - **En línea** en el selector junto a **Jugar ahora** busca una sala abierta o crea una nueva si no hay cupo. Las salas competitivas admiten de 2 a 30 personas. Cada participante tiene un punto de salida distinto.
 
+## Salas por tema
+
+Al crear una sala competitiva puedes escribir un tema de 3 a 40 caracteres, por ejemplo «ciberseguridad». La sala se abre al instante y el servidor pide a Amazon Bedrock 24 preguntas en español para principiantes. Mientras se preparan, la sala muestra «Preparando preguntas» y no se puede iniciar. A los 20 segundos como máximo la sala queda con las preguntas del tema o con el banco del juego.
+
+- Bedrock se usa solo antes de la partida. Nunca califica respuestas ni se llama durante un duelo. El servidor califica con `gradeQuestionAnswer()` y envía la solución únicamente después del intento.
+- El modelo es el que indica `BEDROCK_MODEL_ID`. Sin región de AWS ni modelo configurados, la sala usa el banco del juego sin llamar a Bedrock.
+- Si hay menos de 8 preguntas válidas, el tema se rechaza o Bedrock falla, la sala sigue abierta y juega con las 64 preguntas del banco.
+- El gasto está limitado a 3 generaciones por jugador cada 10 minutos y 30 en todo el servidor cada hora. Superado el límite, la sala usa el banco del juego.
+- Las salas por tema solo se unen con el código. No aparecen en **En línea** ni en la lista de salas.
+- Estas partidas no suman a la clasificación y no se guardan en Neon. La pantalla final lo indica. Las preguntas viven solo en la memoria del servidor.
+
 ## Cámara y orientación
 
 La partida empieza en primera persona a la altura del visor de Kestrel 07. Pulsa **V** o toca el botón de cámara para cambiar a la vista aérea. El juego recuerda tu selección. En **Configuración → Audio y Cámara** puedes ajustar el campo de visión, la sensibilidad de giro y el movimiento de cámara. El zoom se aplica en la vista aérea.
@@ -61,7 +72,7 @@ Para utilizar integraciones, copia `.env.example` a `.env`. Los secretos se leen
 | --- | --- |
 | API y Socket.IO en EC2 | Dockerfile y docker-compose.yml. Configura APP_URL con el origen del cliente si tiene dominio propio. |
 | Cliente en Amplify | VITE_API_URL apunta a la API pública HTTPS. VITE_SOCKET_URL es opcional si usa el mismo origen. |
-| Amazon Bedrock | AWS_REGION y BEDROCK_MODEL_ID, con acceso desde el rol del servidor. Solo se usa para práctica y análisis posterior. |
+| Amazon Bedrock | AWS_REGION y BEDROCK_MODEL_ID, con acceso desde el rol del servidor. Se usa para práctica, análisis posterior y para preparar las preguntas de las salas por tema antes de la partida. Nunca califica respuestas durante el juego. |
 | Secrets Manager | AWS_REGION y AWS_SECRET_NAME |
 | CloudWatch | Métricas de servidor en producción cuando hay región configurada |
 | S3 y CloudFront | VITE_ASSETS_URL para la portada en assets/sector-zero.png. Se conserva una copia local. |

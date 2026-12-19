@@ -205,3 +205,387 @@ test('Every beginner card has a unique ID and a single correct choice. Skip repe
   }
   assert.equal(seen.size, 64);
 });
+
+// ---- Property 1: Limpieza y validación del tema (salas-por-tema) ----
+import * as topicRulesP1 from './rules';
+
+function topicP1Prng(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function topicP1RandomString(rand: () => number): string {
+  const pieces = [
+    'a', 'B', 'z', '9', 'ñ', 'é', '😀', '-', '_', '.', ' ', '  ', '\t', '\n', '\r\n', '\u0000', '\u001f',
+    '\u007f', '\u0085', '\u009f', '\u2028', '\u00a0', '<<<TEMA>>>', '<<<TEM', 'A>>>', '<<<<TEMA>>>>>>',
+    'cloud', 'ciberseguridad',
+  ];
+  const count = Math.floor(rand() * 30);
+  let s = '';
+  for (let i = 0; i < count; i++) s += pieces[Math.floor(rand() * pieces.length)];
+  return s;
+}
+
+test('Property 1: cleanTopic y validateTopicInput (Validates: Requirements 1.2, 1.4, 1.5, 13.3)', () => {
+  const rand = topicP1Prng(20240601);
+  const delimiter = topicRulesP1.TOPIC_PROMPT_DELIMITER;
+  for (let i = 0; i < 300; i++) {
+    const s = topicP1RandomString(rand);
+    const cleaned = topicRulesP1.cleanTopic(s);
+
+    assert.ok(!/[\u0000-\u001F\u007F-\u009F\u2028\u2029]/.test(cleaned), `control chars in ${JSON.stringify(s)}`);
+    assert.ok(!/\s{2,}/.test(cleaned), `consecutive spaces in ${JSON.stringify(s)}`);
+    assert.ok(!/^\s|\s$/.test(cleaned), `edge spaces in ${JSON.stringify(s)}`);
+    assert.ok(!cleaned.includes(delimiter), `delimiter in ${JSON.stringify(s)}`);
+    assert.equal(topicRulesP1.cleanTopic(cleaned), cleaned, 'idempotent');
+
+    const result = topicRulesP1.validateTopicInput(s);
+    const expectedOk =
+      cleaned.length === 0 ||
+      (cleaned.length >= topicRulesP1.TOPIC_MIN_LENGTH && cleaned.length <= topicRulesP1.TOPIC_MAX_LENGTH);
+    assert.equal(result.ok, expectedOk, `validity for ${JSON.stringify(s)}`);
+    if (result.ok) assert.equal(result.topic, cleaned);
+  }
+
+  // Boundary lengths and the delimiter-reassembly case
+  const plain = (n: number) => 'a'.repeat(n);
+  assert.equal(topicRulesP1.validateTopicInput(plain(2)).ok, false);
+  assert.equal(topicRulesP1.validateTopicInput(plain(3)).ok, true);
+  assert.equal(topicRulesP1.validateTopicInput(plain(40)).ok, true);
+  assert.equal(topicRulesP1.validateTopicInput(plain(41)).ok, false);
+  assert.equal(topicRulesP1.validateTopicInput('   \n\t ').ok, true);
+  assert.ok(!topicRulesP1.cleanTopic('<<<TE<<<TEMA>>>MA>>>').includes(delimiter));
+});
+
+// ---- Property 3: Deduplicación (salas-por-tema) ----
+import * as topicRulesP3 from './rules';
+
+function topicP3Prng(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x9e3779b9) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 16), 0x85ebca6b);
+    t = Math.imul(t ^ (t >>> 13), 0xc2b2ae35);
+    return ((t ^ (t >>> 16)) >>> 0) / 4294967296;
+  };
+}
+
+test('Property 3: dedupeTopicQuestions (Validates: Requirements 5.7)', () => {
+  const rand = topicP3Prng(777001);
+  const bases = ['¿Qué es la nube?', 'Qué es la nube', 'QUÉ ES LA NUBE!!', 'que es la nube', '¿Qué es S3?', 'Cuánto cuesta?', 'Cuanto   cuesta', 'Ñandú', 'nandu', '   ', '?!'];
+  for (let i = 0; i < 300; i++) {
+    const n = Math.floor(rand() * 25);
+    const list = Array.from({ length: n }, (_, idx) => ({
+      questionText: bases[Math.floor(rand() * bases.length)] + (rand() < 0.3 ? ` ${Math.floor(rand() * 4)}` : ''),
+      idx,
+    }));
+    const out = topicRulesP3.dedupeTopicQuestions(list);
+
+    const keys = out.map(q => topicRulesP3.normalizeQuestionKey(q.questionText));
+    assert.equal(new Set(keys).size, keys.length, 'no duplicate keys');
+
+    // First occurrence of each key kept, in original order
+    const expected: typeof list = [];
+    const seen = new Set<string>();
+    for (const q of list) {
+      const k = topicRulesP3.normalizeQuestionKey(q.questionText);
+      if (!seen.has(k)) {
+        seen.add(k);
+        expected.push(q);
+      }
+    }
+    assert.deepEqual(out, expected);
+
+    assert.deepEqual(topicRulesP3.dedupeTopicQuestions(out), out, 'idempotent');
+  }
+});
+
+// --- Property 5: Umbral de preguntas válidas (task 1.8) ---
+import {
+  decideTopicOutcome as decideTopicOutcomeP5,
+  TOPIC_MIN_VALID_QUESTIONS as TOPIC_MIN_VALID_QUESTIONS_P5,
+} from './rules';
+
+function createPrngP5(seed: number): () => number {
+  let state = seed >>> 0;
+  return () => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let t = state;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+// Feature: salas-por-tema, Property 5: Umbral de preguntas válidas
+// **Validates: Requirements 6.1**
+test('Property 5: decideTopicOutcome is ready if and only if validCount >= 8', () => {
+  assert.equal(TOPIC_MIN_VALID_QUESTIONS_P5, 8);
+  const rand = createPrngP5(0x5eed0005);
+  for (let i = 0; i < 200; i += 1) {
+    const n = Math.floor(rand() * 41); // 0..40
+    assert.equal(decideTopicOutcomeP5(n), n >= 8 ? 'ready' : 'bank', `n=${n}`);
+  }
+  // Boundary examples
+  assert.equal(decideTopicOutcomeP5(0), 'bank');
+  assert.equal(decideTopicOutcomeP5(7), 'bank');
+  assert.equal(decideTopicOutcomeP5(8), 'ready');
+  assert.equal(decideTopicOutcomeP5(24), 'ready');
+});
+
+// ---- Property 2: Aceptación de preguntas por formato (salas-por-tema) ----
+import * as topicRulesP2 from './rules';
+
+function topicP2Prng(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x9e3779b9) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 16), 0x85ebca6b);
+    t = Math.imul(t ^ (t >>> 13), 0xc2b2ae35);
+    return ((t ^ (t >>> 16)) >>> 0) / 4294967296;
+  };
+}
+
+function topicP2Text(rand: () => number, len: number): string {
+  const alphabet = 'abcdefghijklmnopqrstuvwxyzáéíóúñ0123456789';
+  let s = '';
+  for (let i = 0; i < len; i++) s += alphabet[Math.floor(rand() * alphabet.length)];
+  return s;
+}
+
+function topicP2Candidate(rand: () => number): { candidate: unknown; expected: boolean } {
+  const pick = (lo: number, hi: number) => lo + Math.floor(rand() * (hi - lo + 1));
+  const textLen = rand() < 0.5 ? pick(1, 90) : pick(85, 100);
+  const questionText = topicP2Text(rand, textLen);
+  const optionCount = rand() < 0.6 ? 3 : pick(0, 5);
+  const options: string[] = [];
+  for (let i = 0; i < optionCount; i++) {
+    const r = rand();
+    if (r < 0.1) options.push('');
+    else if (r < 0.2 && i > 0) options.push(options[Math.floor(rand() * i)]);
+    else options.push(topicP2Text(rand, rand() < 0.7 ? pick(1, 40) : pick(38, 46)));
+  }
+  let correctAnswer: string;
+  const c = rand();
+  if (c < 0.7 && options.length > 0) correctAnswer = options[Math.floor(rand() * options.length)];
+  else if (c < 0.85) correctAnswer = topicP2Text(rand, 12) + '#absent';
+  else correctAnswer = '';
+  const explanation = rand() < 0.85 ? topicP2Text(rand, pick(1, 80)) : '';
+
+  const nonEmptyOptions = options.every(o => o.length > 0 && o.length <= 40);
+  const expected =
+    questionText.length <= 90 &&
+    options.length === 3 &&
+    new Set(options).size === 3 &&
+    nonEmptyOptions &&
+    options.filter(o => o === correctAnswer).length === 1 &&
+    explanation.length > 0;
+  return { candidate: { questionText, options, correctAnswer, explanation }, expected };
+}
+
+test('Property 2: isValidTopicQuestion acepta por formato (Validates: Requirements 5.6)', () => {
+  const rand = topicP2Prng(5060606);
+  let accepted = 0;
+  let rejected = 0;
+  for (let i = 0; i < 500; i++) {
+    const { candidate, expected } = topicP2Candidate(rand);
+    assert.equal(
+      topicRulesP2.isValidTopicQuestion(candidate),
+      expected,
+      `candidate ${JSON.stringify(candidate)}`
+    );
+    if (expected) accepted++;
+    else rejected++;
+  }
+  assert.ok(accepted > 0 && rejected > 0, 'generator must exercise both outcomes');
+
+  // Non-object inputs are never accepted
+  for (const bad of [null, undefined, 'x', 42, []]) {
+    assert.equal(topicRulesP2.isValidTopicQuestion(bad), false);
+  }
+});
+
+
+// ---- Property 4 (salas-por-tema): construcción de las preguntas del tema ----
+import { buildTopicQuestion as p4BuildTopicQuestion } from './rules';
+import { VALIDATED_QUESTION_BANK as P4_BANK } from './questionBank';
+
+function p4CreateRng(seed: number) {
+  let state = seed >>> 0;
+  return () => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let t = state;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+test('Property 4: construcción de las preguntas del tema (ids únicos fuera del banco, opciones permutadas, correctAnswer válida)', () => {
+  // **Validates: Requirements 5.9, 5.10**
+  const rng = p4CreateRng(0x5a4e1234);
+  const int = (min: number, max: number) => min + Math.floor(rng() * (max - min + 1));
+  const bankIds = new Set<string>(P4_BANK.map(q => q.id));
+  const p4Shuffle = <T,>(items: T[]): T[] => {
+    const copy = items.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  };
+  const word = () => {
+    const len = int(1, 12);
+    let s = '';
+    for (let i = 0; i < len; i++) s += String.fromCharCode(97 + int(0, 25));
+    return s;
+  };
+
+  for (let iter = 0; iter < 150; iter++) {
+    const count = int(1, 24);
+    const roomCode = word().toUpperCase() + int(0, 9999);
+    const topicName = word();
+    const built = [];
+    for (let i = 0; i < count; i++) {
+      const options = [`a${word()}`, `b${word()}`, `c${word()}`];
+      const raw = {
+        questionText: `${word()}?`,
+        options,
+        correctAnswer: options[int(0, 2)],
+        explanation: word(),
+      };
+      const q = p4BuildTopicQuestion(raw, topicName, roomCode, i, p4Shuffle);
+      built.push(q);
+      const qOptions = q.options ?? [];
+      assert.deepEqual(qOptions.slice().sort(), raw.options.slice().sort());
+      assert.equal(qOptions.length, raw.options.length);
+      assert.equal(qOptions.filter(o => o === q.correctAnswer).length, 1);
+      assert.equal(q.correctAnswer, raw.correctAnswer);
+      assert.equal(bankIds.has(q.id), false);
+    }
+    assert.equal(new Set(built.map(q => q.id)).size, built.length);
+  }
+});
+
+// ---- Property 6: Selección de preguntas del tema (salas-por-tema) ----
+import * as topicRulesP6 from './rules';
+import type { QuestionRecord as TopicP6QuestionRecord } from './types';
+
+function topicP6Prng(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x7f4a7c15) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), 0x2c1b3c6d);
+    t = Math.imul(t ^ (t >>> 12), 0x297a2d39);
+    return ((t ^ (t >>> 15)) >>> 0) / 4294967296;
+  };
+}
+
+function topicP6Question(id: string): TopicP6QuestionRecord {
+  return {
+    id,
+    category: 'math_logic',
+    subcategory: 'tema',
+    difficulty: 'easy',
+    questionType: 'multiple_choice',
+    questionText: `Pregunta ${id}`,
+    options: ['A', 'B', 'C'],
+    correctAnswer: 'A',
+    explanation: 'Explicación',
+    sourceUrl: '',
+    timeLimit: 15,
+    energyReward: 10,
+    validated: true,
+    active: true,
+    topicName: 'Tema',
+    generatedBy: 'amazon-bedrock',
+  };
+}
+
+test('Property 6: pickTopicQuestion (Validates: Requirements 7.1, 7.2, 7.3)', () => {
+  const rand = topicP6Prng(60606);
+  for (let i = 0; i < 200; i++) {
+    const size = Math.floor(rand() * 25);
+    const pool = Array.from({ length: size }, (_, k) => topicP6Question(`tema-P6${i}-${k}`));
+    const poolIds = new Set(pool.map(q => q.id));
+
+    // Random seen set, including ids foreign to the pool
+    const seen = new Set<string>();
+    for (const q of pool) if (rand() < 0.4) seen.add(q.id);
+    if (rand() < 0.5) seen.add('foreign-id');
+    const unseen = pool.filter(q => !seen.has(q.id));
+
+    const pick = topicRulesP6.pickTopicQuestion(pool, seen, Math.floor(rand() * 2 ** 31));
+    if (unseen.length > 0) {
+      assert.ok(pick, 'returns a question while unseen ones exist');
+      assert.ok(poolIds.has(pick.id), 'pick belongs to the pool');
+      assert.ok(!seen.has(pick.id), 'pick is not in the seen set');
+    } else {
+      assert.equal(pick, null, 'returns null when none remain');
+    }
+
+    // Repeated draws never repeat and exhaust after exactly the unseen count
+    const drawn = new Set(seen);
+    let draws = 0;
+    for (;;) {
+      const q = topicRulesP6.pickTopicQuestion(pool, drawn, Math.floor(rand() * 2 ** 31));
+      if (q === null) break;
+      assert.ok(!drawn.has(q.id), 'no repeats');
+      assert.ok(poolIds.has(q.id));
+      drawn.add(q.id);
+      draws++;
+      assert.ok(draws <= size, 'bounded');
+    }
+    assert.equal(draws, unseen.length);
+  }
+});
+
+// ---- Property 8: Etiquetado de la carga de pregunta (toClientQuestion) ----
+import type { QuestionRecord as P8QuestionRecord } from './types';
+
+function p8Prng(seed: number) {
+  let s = seed >>> 0;
+  return () => {
+    s = (s + 0x6d2b79f5) >>> 0;
+    let t = s;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+test('Property 8: toClientQuestion nunca filtra la respuesta y etiqueta solo las preguntas del tema', () => {
+  // **Validates: Requirements 8.1, 8.3, 9.1**
+  const rand = p8Prng(0x8a11ce);
+  const pickInt = (n: number) => Math.floor(rand() * n);
+  const words = ['nube', 'redes', 'cifrado', 'ñandú', 'x', 'Ciberseguridad 101', 'álgebra'];
+
+  for (let i = 0; i < 200; i++) {
+    const base = VALIDATED_QUESTION_BANK[pickInt(VALIDATED_QUESTION_BANK.length)] as P8QuestionRecord;
+    const isTopic = rand() < 0.5;
+    const topicName = words[pickInt(words.length)];
+    const question: P8QuestionRecord = isTopic
+      ? { ...base, id: `tema-ABCD-${i}`, topicName, generatedBy: 'amazon-bedrock' }
+      : { ...base };
+    const payload = toClientQuestion({ question, attemptId: `a-${i}`, now: pickInt(1_000_000) }) as unknown as Record<string, unknown>;
+
+    assert.equal('correctAnswer' in payload, false);
+    assert.equal('explanation' in payload, false);
+    if (isTopic) {
+      assert.equal(payload.topicName, topicName);
+      assert.equal(payload.createdWithBedrock, true);
+    } else {
+      assert.equal('topicName' in payload, false);
+      assert.equal('createdWithBedrock' in payload, false);
+    }
+  }
+});

@@ -244,7 +244,7 @@ async function roomRequest(event: string, payload: object): Promise<RoomReply> {
   }
 }
 
-export function emitCreateRoom(params: { mode: MatchMode; botCount?: number; skinId: string }) {
+export function emitCreateRoom(params: { mode: MatchMode; botCount?: number; skinId: string; topic?: string }) {
   return roomRequest('room:create', params);
 }
 
