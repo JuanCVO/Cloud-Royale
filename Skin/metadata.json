@@ -1,0 +1,6 @@
+{
+  "name": "Kestrel-07 · Personaje 3D Battle Royale",
+  "description": "Visor y personalizador 3D interactivo de un personaje táctico para videojuegos Battle Royale web con animaciones procedurales y exportación GLB.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
