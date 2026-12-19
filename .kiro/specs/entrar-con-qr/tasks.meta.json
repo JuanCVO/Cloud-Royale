@@ -1,0 +1,521 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Exportar `ROOM_CODE_ALPHABET` y `ROOM_CODE_LENGTH` y usarlas en `generateRoomCode()`": [
+      {
+        "executionId": "ea5dcf12-868c-41c7-8fb1-7f24f9468ca0",
+        "chatSessionId": "sess_a7db95da-ad7a-4a7c-8a24-164a601dac9d",
+        "timestamp": 1797714821515
+      },
+      {
+        "executionId": "ea5dcf12-868c-41c7-8fb1-7f24f9468ca0",
+        "chatSessionId": "sess_a7db95da-ad7a-4a7c-8a24-164a601dac9d",
+        "timestamp": 1797714851435
+      }
+    ],
+    "1.2 Ejecutar `npm test` y `npm run lint`": [
+      {
+        "executionId": "ea5dcf12-868c-41c7-8fb1-7f24f9468ca0",
+        "chatSessionId": "sess_a7db95da-ad7a-4a7c-8a24-164a601dac9d",
+        "timestamp": 1797714852683
+      },
+      {
+        "executionId": "def44216-f9e0-4769-a8c9-63cbf3d059df",
+        "chatSessionId": "sess_b839041e-6a10-46ac-9459-a44cd98c4d12",
+        "timestamp": 1797715026007
+      },
+      {
+        "executionId": "def44216-f9e0-4769-a8c9-63cbf3d059df",
+        "chatSessionId": "sess_b839041e-6a10-46ac-9459-a44cd98c4d12",
+        "timestamp": 1797715026076
+      },
+      {
+        "executionId": "def44216-f9e0-4769-a8c9-63cbf3d059df",
+        "chatSessionId": "sess_b839041e-6a10-46ac-9459-a44cd98c4d12",
+        "timestamp": 1797715031081
+      },
+      {
+        "executionId": "7ec518b8-0321-4f36-b519-e2e7b421c6c4",
+        "chatSessionId": "sess_381a3ed2-8286-4360-ad16-0dc38c4f9db2",
+        "timestamp": 1797715233187
+      },
+      {
+        "executionId": "7ec518b8-0321-4f36-b519-e2e7b421c6c4",
+        "chatSessionId": "sess_381a3ed2-8286-4360-ad16-0dc38c4f9db2",
+        "timestamp": 1797715233307
+      },
+      {
+        "executionId": "7ec518b8-0321-4f36-b519-e2e7b421c6c4",
+        "chatSessionId": "sess_381a3ed2-8286-4360-ad16-0dc38c4f9db2",
+        "timestamp": 1797715238187
+      },
+      {
+        "executionId": "7ec518b8-0321-4f36-b519-e2e7b421c6c4",
+        "chatSessionId": "sess_381a3ed2-8286-4360-ad16-0dc38c4f9db2",
+        "timestamp": 1797715319496
+      }
+    ],
+    "2.1 Implementar `roomLink.ts`": [
+      {
+        "executionId": "def44216-f9e0-4769-a8c9-63cbf3d059df",
+        "chatSessionId": "sess_b839041e-6a10-46ac-9459-a44cd98c4d12",
+        "timestamp": 1797715026150
+      },
+      {
+        "executionId": "7ec518b8-0321-4f36-b519-e2e7b421c6c4",
+        "chatSessionId": "sess_381a3ed2-8286-4360-ad16-0dc38c4f9db2",
+        "timestamp": 1797715323610
+      },
+      {
+        "executionId": "7ec518b8-0321-4f36-b519-e2e7b421c6c4",
+        "chatSessionId": "sess_381a3ed2-8286-4360-ad16-0dc38c4f9db2",
+        "timestamp": 1797715400183
+      }
+    ],
+    "2.2 Ejecutar `npm test` y `npm run lint`": [
+      {
+        "executionId": "def44216-f9e0-4769-a8c9-63cbf3d059df",
+        "chatSessionId": "sess_b839041e-6a10-46ac-9459-a44cd98c4d12",
+        "timestamp": 1797715026226
+      },
+      {
+        "executionId": "7ec518b8-0321-4f36-b519-e2e7b421c6c4",
+        "chatSessionId": "sess_381a3ed2-8286-4360-ad16-0dc38c4f9db2",
+        "timestamp": 1797715402963
+      },
+      {
+        "executionId": "7ec518b8-0321-4f36-b519-e2e7b421c6c4",
+        "chatSessionId": "sess_381a3ed2-8286-4360-ad16-0dc38c4f9db2",
+        "timestamp": 1797715447520
+      }
+    ],
+    "3.1 Escribir las pruebas con ejemplos": [
+      {
+        "executionId": "def44216-f9e0-4769-a8c9-63cbf3d059df",
+        "chatSessionId": "sess_b839041e-6a10-46ac-9459-a44cd98c4d12",
+        "timestamp": 1797715026307
+      },
+      {
+        "executionId": "7ec518b8-0321-4f36-b519-e2e7b421c6c4",
+        "chatSessionId": "sess_381a3ed2-8286-4360-ad16-0dc38c4f9db2",
+        "timestamp": 1797715451290
+      },
+      {
+        "executionId": "7ec518b8-0321-4f36-b519-e2e7b421c6c4",
+        "chatSessionId": "sess_381a3ed2-8286-4360-ad16-0dc38c4f9db2",
+        "timestamp": 1797715480834
+      }
+    ],
+    "3.2 Escribir las propiedades 1 a 4 como bucles con semilla": [
+      {
+        "executionId": "def44216-f9e0-4769-a8c9-63cbf3d059df",
+        "chatSessionId": "sess_b839041e-6a10-46ac-9459-a44cd98c4d12",
+        "timestamp": 1797715026368
+      },
+      {
+        "executionId": "7ec518b8-0321-4f36-b519-e2e7b421c6c4",
+        "chatSessionId": "sess_381a3ed2-8286-4360-ad16-0dc38c4f9db2",
+        "timestamp": 1797715485205
+      },
+      {
+        "executionId": "7ec518b8-0321-4f36-b519-e2e7b421c6c4",
+        "chatSessionId": "sess_381a3ed2-8286-4360-ad16-0dc38c4f9db2",
+        "timestamp": 1797715571286
+      }
+    ],
+    "3.3 Escribir las propiedades 5 a 8 como bucles con semilla": [
+      {
+        "executionId": "def44216-f9e0-4769-a8c9-63cbf3d059df",
+        "chatSessionId": "sess_b839041e-6a10-46ac-9459-a44cd98c4d12",
+        "timestamp": 1797715026423
+      },
+      {
+        "executionId": "7ec518b8-0321-4f36-b519-e2e7b421c6c4",
+        "chatSessionId": "sess_381a3ed2-8286-4360-ad16-0dc38c4f9db2",
+        "timestamp": 1797715574410
+      },
+      {
+        "executionId": "7ec518b8-0321-4f36-b519-e2e7b421c6c4",
+        "chatSessionId": "sess_381a3ed2-8286-4360-ad16-0dc38c4f9db2",
+        "timestamp": 1797715639027
+      }
+    ],
+    "3.4 Añadir `src/net/roomLink.test.ts` al script `test` de `package.json`": [
+      {
+        "executionId": "def44216-f9e0-4769-a8c9-63cbf3d059df",
+        "chatSessionId": "sess_b839041e-6a10-46ac-9459-a44cd98c4d12",
+        "timestamp": 1797715026500
+      },
+      {
+        "executionId": "7ec518b8-0321-4f36-b519-e2e7b421c6c4",
+        "chatSessionId": "sess_381a3ed2-8286-4360-ad16-0dc38c4f9db2",
+        "timestamp": 1797715640558
+      },
+      {
+        "executionId": "7ec518b8-0321-4f36-b519-e2e7b421c6c4",
+        "chatSessionId": "sess_381a3ed2-8286-4360-ad16-0dc38c4f9db2",
+        "timestamp": 1797715659547
+      }
+    ],
+    "3.5 Ejecutar `npm test` y `npm run lint`": [
+      {
+        "executionId": "def44216-f9e0-4769-a8c9-63cbf3d059df",
+        "chatSessionId": "sess_b839041e-6a10-46ac-9459-a44cd98c4d12",
+        "timestamp": 1797715026624
+      },
+      {
+        "executionId": "7ec518b8-0321-4f36-b519-e2e7b421c6c4",
+        "chatSessionId": "sess_381a3ed2-8286-4360-ad16-0dc38c4f9db2",
+        "timestamp": 1797715660817
+      },
+      {
+        "executionId": "7ec518b8-0321-4f36-b519-e2e7b421c6c4",
+        "chatSessionId": "sess_381a3ed2-8286-4360-ad16-0dc38c4f9db2",
+        "timestamp": 1797715680767
+      }
+    ],
+    "4.1 Ejecutar `npm install qrcode.react@^4.2.0`": [
+      {
+        "executionId": "def44216-f9e0-4769-a8c9-63cbf3d059df",
+        "chatSessionId": "sess_b839041e-6a10-46ac-9459-a44cd98c4d12",
+        "timestamp": 1797715026729
+      },
+      {
+        "executionId": "7ec518b8-0321-4f36-b519-e2e7b421c6c4",
+        "chatSessionId": "sess_381a3ed2-8286-4360-ad16-0dc38c4f9db2",
+        "timestamp": 1797715682313
+      },
+      {
+        "executionId": "7ec518b8-0321-4f36-b519-e2e7b421c6c4",
+        "chatSessionId": "sess_381a3ed2-8286-4360-ad16-0dc38c4f9db2",
+        "timestamp": 1797715718745
+      }
+    ],
+    "4.2 Confirmar `marginSize` y el tamaño total": [
+      {
+        "executionId": "def44216-f9e0-4769-a8c9-63cbf3d059df",
+        "chatSessionId": "sess_b839041e-6a10-46ac-9459-a44cd98c4d12",
+        "timestamp": 1797715026780
+      },
+      {
+        "executionId": "7ec518b8-0321-4f36-b519-e2e7b421c6c4",
+        "chatSessionId": "sess_381a3ed2-8286-4360-ad16-0dc38c4f9db2",
+        "timestamp": 1797715720307
+      },
+      {
+        "executionId": "7ec518b8-0321-4f36-b519-e2e7b421c6c4",
+        "chatSessionId": "sess_381a3ed2-8286-4360-ad16-0dc38c4f9db2",
+        "timestamp": 1797715810917
+      }
+    ],
+    "4.3 Comprobar `npm ci`": [
+      {
+        "executionId": "def44216-f9e0-4769-a8c9-63cbf3d059df",
+        "chatSessionId": "sess_b839041e-6a10-46ac-9459-a44cd98c4d12",
+        "timestamp": 1797715026835
+      },
+      {
+        "executionId": "7ec518b8-0321-4f36-b519-e2e7b421c6c4",
+        "chatSessionId": "sess_381a3ed2-8286-4360-ad16-0dc38c4f9db2",
+        "timestamp": 1797715812166
+      },
+      {
+        "executionId": "7ec518b8-0321-4f36-b519-e2e7b421c6c4",
+        "chatSessionId": "sess_381a3ed2-8286-4360-ad16-0dc38c4f9db2",
+        "timestamp": 1797715854966
+      }
+    ],
+    "4.4 Ejecutar `npm test`, `npm run lint`, `npm run build` y `npm run test:network`": [
+      {
+        "executionId": "def44216-f9e0-4769-a8c9-63cbf3d059df",
+        "chatSessionId": "sess_b839041e-6a10-46ac-9459-a44cd98c4d12",
+        "timestamp": 1797715026887
+      },
+      {
+        "executionId": "7ec518b8-0321-4f36-b519-e2e7b421c6c4",
+        "chatSessionId": "sess_381a3ed2-8286-4360-ad16-0dc38c4f9db2",
+        "timestamp": 1797715856350
+      },
+      {
+        "executionId": "7ec518b8-0321-4f36-b519-e2e7b421c6c4",
+        "chatSessionId": "sess_381a3ed2-8286-4360-ad16-0dc38c4f9db2",
+        "timestamp": 1797715941445
+      }
+    ],
+    "5.1 Implementar `copyText(text): Promise<boolean>`": [
+      {
+        "executionId": "def44216-f9e0-4769-a8c9-63cbf3d059df",
+        "chatSessionId": "sess_b839041e-6a10-46ac-9459-a44cd98c4d12",
+        "timestamp": 1797715026936
+      },
+      {
+        "executionId": "7ec518b8-0321-4f36-b519-e2e7b421c6c4",
+        "chatSessionId": "sess_381a3ed2-8286-4360-ad16-0dc38c4f9db2",
+        "timestamp": 1797715943402
+      },
+      {
+        "executionId": "7ec518b8-0321-4f36-b519-e2e7b421c6c4",
+        "chatSessionId": "sess_381a3ed2-8286-4360-ad16-0dc38c4f9db2",
+        "timestamp": 1797715967518
+      }
+    ],
+    "5.2 Ejecutar `npm test` y `npm run lint`": [
+      {
+        "executionId": "def44216-f9e0-4769-a8c9-63cbf3d059df",
+        "chatSessionId": "sess_b839041e-6a10-46ac-9459-a44cd98c4d12",
+        "timestamp": 1797715026989
+      },
+      {
+        "executionId": "7ec518b8-0321-4f36-b519-e2e7b421c6c4",
+        "chatSessionId": "sess_381a3ed2-8286-4360-ad16-0dc38c4f9db2",
+        "timestamp": 1797715968577
+      },
+      {
+        "executionId": "7ec518b8-0321-4f36-b519-e2e7b421c6c4",
+        "chatSessionId": "sess_381a3ed2-8286-4360-ad16-0dc38c4f9db2",
+        "timestamp": 1797715990278
+      }
+    ],
+    "6.1 Crear `src/components/RoomShare.tsx`": [
+      {
+        "executionId": "def44216-f9e0-4769-a8c9-63cbf3d059df",
+        "chatSessionId": "sess_b839041e-6a10-46ac-9459-a44cd98c4d12",
+        "timestamp": 1797715027042
+      },
+      {
+        "executionId": "7ec518b8-0321-4f36-b519-e2e7b421c6c4",
+        "chatSessionId": "sess_381a3ed2-8286-4360-ad16-0dc38c4f9db2",
+        "timestamp": 1797715994613
+      },
+      {
+        "executionId": "7ec518b8-0321-4f36-b519-e2e7b421c6c4",
+        "chatSessionId": "sess_381a3ed2-8286-4360-ad16-0dc38c4f9db2",
+        "timestamp": 1797716176483
+      }
+    ],
+    "6.2 Integrar `RoomShare` en `src/components/LobbyScreen.tsx`": [
+      {
+        "executionId": "def44216-f9e0-4769-a8c9-63cbf3d059df",
+        "chatSessionId": "sess_b839041e-6a10-46ac-9459-a44cd98c4d12",
+        "timestamp": 1797715027103
+      },
+      {
+        "executionId": "7ec518b8-0321-4f36-b519-e2e7b421c6c4",
+        "chatSessionId": "sess_381a3ed2-8286-4360-ad16-0dc38c4f9db2",
+        "timestamp": 1797716178296
+      },
+      {
+        "executionId": "7ec518b8-0321-4f36-b519-e2e7b421c6c4",
+        "chatSessionId": "sess_381a3ed2-8286-4360-ad16-0dc38c4f9db2",
+        "timestamp": 1797716225557
+      }
+    ],
+    "6.3 Ejecutar `npm test` y `npm run lint`": [
+      {
+        "executionId": "def44216-f9e0-4769-a8c9-63cbf3d059df",
+        "chatSessionId": "sess_b839041e-6a10-46ac-9459-a44cd98c4d12",
+        "timestamp": 1797715027152
+      },
+      {
+        "executionId": "7ec518b8-0321-4f36-b519-e2e7b421c6c4",
+        "chatSessionId": "sess_381a3ed2-8286-4360-ad16-0dc38c4f9db2",
+        "timestamp": 1797716226693
+      },
+      {
+        "executionId": "7ec518b8-0321-4f36-b519-e2e7b421c6c4",
+        "chatSessionId": "sess_381a3ed2-8286-4360-ad16-0dc38c4f9db2",
+        "timestamp": 1797716249523
+      }
+    ],
+    "7.1 Estado de invitación y aviso de enlace inválido": [
+      {
+        "executionId": "def44216-f9e0-4769-a8c9-63cbf3d059df",
+        "chatSessionId": "sess_b839041e-6a10-46ac-9459-a44cd98c4d12",
+        "timestamp": 1797715027208
+      },
+      {
+        "executionId": "7ec518b8-0321-4f36-b519-e2e7b421c6c4",
+        "chatSessionId": "sess_381a3ed2-8286-4360-ad16-0dc38c4f9db2",
+        "timestamp": 1797716252196
+      },
+      {
+        "executionId": "7ec518b8-0321-4f36-b519-e2e7b421c6c4",
+        "chatSessionId": "sess_381a3ed2-8286-4360-ad16-0dc38c4f9db2",
+        "timestamp": 1797716270620
+      }
+    ],
+    "7.2 Campo de nombre y botón «Entrar»": [
+      {
+        "executionId": "def44216-f9e0-4769-a8c9-63cbf3d059df",
+        "chatSessionId": "sess_b839041e-6a10-46ac-9459-a44cd98c4d12",
+        "timestamp": 1797715027259
+      },
+      {
+        "executionId": "7ec518b8-0321-4f36-b519-e2e7b421c6c4",
+        "chatSessionId": "sess_381a3ed2-8286-4360-ad16-0dc38c4f9db2",
+        "timestamp": 1797716273293
+      },
+      {
+        "executionId": "7ec518b8-0321-4f36-b519-e2e7b421c6c4",
+        "chatSessionId": "sess_381a3ed2-8286-4360-ad16-0dc38c4f9db2",
+        "timestamp": 1797716299716
+      }
+    ],
+    "7.3 Errores del servidor y botón «Jugar en línea»": [
+      {
+        "executionId": "def44216-f9e0-4769-a8c9-63cbf3d059df",
+        "chatSessionId": "sess_b839041e-6a10-46ac-9459-a44cd98c4d12",
+        "timestamp": 1797715027311
+      },
+      {
+        "executionId": "7ec518b8-0321-4f36-b519-e2e7b421c6c4",
+        "chatSessionId": "sess_381a3ed2-8286-4360-ad16-0dc38c4f9db2",
+        "timestamp": 1797716301640
+      },
+      {
+        "executionId": "7ec518b8-0321-4f36-b519-e2e7b421c6c4",
+        "chatSessionId": "sess_381a3ed2-8286-4360-ad16-0dc38c4f9db2",
+        "timestamp": 1797716381250
+      },
+      {
+        "executionId": "6a4a960f-2bb0-4241-8a49-f706be19c20e",
+        "chatSessionId": "sess_781879a1-4ba9-466c-884e-02fffd5a583b",
+        "timestamp": 1797716537915
+      },
+      {
+        "executionId": "6a4a960f-2bb0-4241-8a49-f706be19c20e",
+        "chatSessionId": "sess_781879a1-4ba9-466c-884e-02fffd5a583b",
+        "timestamp": 1797716571054
+      }
+    ],
+    "7.4 Cierre, tecla Escape y limpieza de la URL": [
+      {
+        "executionId": "def44216-f9e0-4769-a8c9-63cbf3d059df",
+        "chatSessionId": "sess_b839041e-6a10-46ac-9459-a44cd98c4d12",
+        "timestamp": 1797715027367
+      },
+      {
+        "executionId": "7ec518b8-0321-4f36-b519-e2e7b421c6c4",
+        "chatSessionId": "sess_381a3ed2-8286-4360-ad16-0dc38c4f9db2",
+        "timestamp": 1797716331992
+      },
+      {
+        "executionId": "6a4a960f-2bb0-4241-8a49-f706be19c20e",
+        "chatSessionId": "sess_781879a1-4ba9-466c-884e-02fffd5a583b",
+        "timestamp": 1797716486041
+      },
+      {
+        "executionId": "6a4a960f-2bb0-4241-8a49-f706be19c20e",
+        "chatSessionId": "sess_781879a1-4ba9-466c-884e-02fffd5a583b",
+        "timestamp": 1797716486127
+      },
+      {
+        "executionId": "6a4a960f-2bb0-4241-8a49-f706be19c20e",
+        "chatSessionId": "sess_781879a1-4ba9-466c-884e-02fffd5a583b",
+        "timestamp": 1797716492083
+      },
+      {
+        "executionId": "6a4a960f-2bb0-4241-8a49-f706be19c20e",
+        "chatSessionId": "sess_781879a1-4ba9-466c-884e-02fffd5a583b",
+        "timestamp": 1797716535514
+      }
+    ],
+    "7.5 Ejecutar `npm test` y `npm run lint`": [
+      {
+        "executionId": "def44216-f9e0-4769-a8c9-63cbf3d059df",
+        "chatSessionId": "sess_b839041e-6a10-46ac-9459-a44cd98c4d12",
+        "timestamp": 1797715027413
+      },
+      {
+        "executionId": "6a4a960f-2bb0-4241-8a49-f706be19c20e",
+        "chatSessionId": "sess_781879a1-4ba9-466c-884e-02fffd5a583b",
+        "timestamp": 1797716572285
+      },
+      {
+        "executionId": "6a4a960f-2bb0-4241-8a49-f706be19c20e",
+        "chatSessionId": "sess_781879a1-4ba9-466c-884e-02fffd5a583b",
+        "timestamp": 1797716592439
+      }
+    ],
+    "8. Checkpoint final": [
+      {
+        "executionId": "def44216-f9e0-4769-a8c9-63cbf3d059df",
+        "chatSessionId": "sess_b839041e-6a10-46ac-9459-a44cd98c4d12",
+        "timestamp": 1797715027469
+      },
+      {
+        "executionId": "6a4a960f-2bb0-4241-8a49-f706be19c20e",
+        "chatSessionId": "sess_781879a1-4ba9-466c-884e-02fffd5a583b",
+        "timestamp": 1797716595935
+      },
+      {
+        "executionId": "6a4a960f-2bb0-4241-8a49-f706be19c20e",
+        "chatSessionId": "sess_781879a1-4ba9-466c-884e-02fffd5a583b",
+        "timestamp": 1797716690040
+      }
+    ],
+    "9.1 Probar con dos celulares en la misma red": [
+      {
+        "executionId": "def44216-f9e0-4769-a8c9-63cbf3d059df",
+        "chatSessionId": "sess_b839041e-6a10-46ac-9459-a44cd98c4d12",
+        "timestamp": 1797715027525
+      }
+    ],
+    "9.2 Regresión manual de `?autostart=1` y de «Unirse con código»": [
+      {
+        "executionId": "def44216-f9e0-4769-a8c9-63cbf3d059df",
+        "chatSessionId": "sess_b839041e-6a10-46ac-9459-a44cd98c4d12",
+        "timestamp": 1797715027574
+      }
+    ],
+    "1. Compartir el alfabeto del código de sala en `shared/rules.ts`": [
+      {
+        "executionId": "7ec518b8-0321-4f36-b519-e2e7b421c6c4",
+        "chatSessionId": "sess_381a3ed2-8286-4360-ad16-0dc38c4f9db2",
+        "timestamp": 1797715319533
+      }
+    ],
+    "2. Crear las funciones puras en `src/net/roomLink.ts`": [
+      {
+        "executionId": "7ec518b8-0321-4f36-b519-e2e7b421c6c4",
+        "chatSessionId": "sess_381a3ed2-8286-4360-ad16-0dc38c4f9db2",
+        "timestamp": 1797715447582
+      }
+    ],
+    "3. Escribir las pruebas de `roomLink` en `src/net/roomLink.test.ts`": [
+      {
+        "executionId": "7ec518b8-0321-4f36-b519-e2e7b421c6c4",
+        "chatSessionId": "sess_381a3ed2-8286-4360-ad16-0dc38c4f9db2",
+        "timestamp": 1797715680819
+      }
+    ],
+    "4. Instalar la dependencia del QR": [
+      {
+        "executionId": "7ec518b8-0321-4f36-b519-e2e7b421c6c4",
+        "chatSessionId": "sess_381a3ed2-8286-4360-ad16-0dc38c4f9db2",
+        "timestamp": 1797715941499
+      }
+    ],
+    "5. Crear `src/net/copyText.ts`": [
+      {
+        "executionId": "7ec518b8-0321-4f36-b519-e2e7b421c6c4",
+        "chatSessionId": "sess_381a3ed2-8286-4360-ad16-0dc38c4f9db2",
+        "timestamp": 1797715990336
+      }
+    ],
+    "6. Crear `RoomShare` e integrarlo en la sala de espera": [
+      {
+        "executionId": "7ec518b8-0321-4f36-b519-e2e7b421c6c4",
+        "chatSessionId": "sess_381a3ed2-8286-4360-ad16-0dc38c4f9db2",
+        "timestamp": 1797716249650
+      }
+    ],
+    "7. Añadir el modo invitación a `src/components/TitleScreen.tsx`": [
+      {
+        "executionId": "6a4a960f-2bb0-4241-8a49-f706be19c20e",
+        "chatSessionId": "sess_781879a1-4ba9-466c-884e-02fffd5a583b",
+        "timestamp": 1797716592508
+      }
+    ]
+  }
+}

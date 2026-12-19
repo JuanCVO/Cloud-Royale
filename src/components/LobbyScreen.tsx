@@ -1,6 +1,7 @@
 import { OutfitSelector } from './OutfitSelector';
+import { RoomShare } from './RoomShare';
 import { useState } from 'react';
-import { ArrowLeft, Check, Copy, Crown, Play, Users } from 'lucide-react';
+import { ArrowLeft, Crown, Play, Users } from 'lucide-react';
 import { COSMETIC_SKINS } from '../../shared/rules';
 import { useGameStore } from '../store/gameStore';
 import {
@@ -17,7 +18,6 @@ export function LobbyScreen() {
   const setSelectedSkinId = useGameStore((s) => s.setSelectedSkinId);
   const setScreen = useGameStore((s) => s.setScreen);
 
-  const [copied, setCopied] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   if (!room) {
@@ -36,16 +36,6 @@ export function LobbyScreen() {
 
   const me = room.players.find((p) => p.id === user?.id);
   const isHost = room.hostId === user?.id;
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(room.roomCode);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    } catch {
-      setCopied(false);
-    }
-  };
 
   const handleStart = async () => {
     setErrorMsg(null);
@@ -95,14 +85,6 @@ export function LobbyScreen() {
                 {room.roomCode}
               </div>
             </div>
-            <button
-              type="button"
-              onClick={handleCopy}
-              className="px-3 py-1.5 rounded bg-[#13203B] hover:bg-slate-700 text-xs font-medium text-white flex items-center gap-1.5 cursor-pointer"
-            >
-              {copied ? <Check className="w-3.5 h-3.5 text-[#22C55E]" /> : <Copy className="w-3.5 h-3.5" />}
-              <span>{copied ? 'Copiado' : 'Copiar'}</span>
-            </button>
           </div>
         </div>
 
@@ -171,6 +153,7 @@ export function LobbyScreen() {
           {/* Kestrel 07 & Match Launch */}
           <aside className="rounded-xl bg-[#0C1426] border border-slate-800 p-5 flex flex-col justify-between gap-5">
             <div className="space-y-3">
+              <RoomShare roomCode={room.roomCode} status={room.status} />
               <h2 className="font-display text-base font-bold text-white">
                 Kestrel 07
               </h2>

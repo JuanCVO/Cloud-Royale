@@ -305,10 +305,13 @@ export function sanitizeNickname(raw: string): string {
   return cleaned;
 }
 
+export const ROOM_CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+export const ROOM_CODE_LENGTH = 6;
+
 export function generateRoomCode(): string {
-  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const chars = ROOM_CODE_ALPHABET;
   let code = '';
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < ROOM_CODE_LENGTH; i++) {
     code += chars[Math.floor(Math.random() * chars.length)];
   }
   return code;

@@ -5,6 +5,7 @@ import { COSMETIC_SKINS, DUEL_DAMAGE, MAX_PLAYERS } from '../../shared/rules';
 import { useGameStore } from '../store/gameStore';
 import { authenticateGuest, emitCreateRoom, emitJoinRoom, emitQuickPlay } from '../net/socketClient';
 import { soundEngine } from '../game/audio/soundEngine';
+import { removeRoomParam, shouldOfferInvite } from '../net/roomLink';
 
 type Action = 'solo' | 'online' | 'create' | 'join' | 'practice' | 'profile';
 
@@ -16,22 +17,32 @@ export function TitleScreen() {
   const setScreen = useGameStore(s => s.setScreen);
   const settingsOpen = useGameStore(s => s.settingsOpen);
   const settings = useGameStore(s => s.settings);
-  const [name, setName] = useState(() => user?.username ?? ('Nova' + Math.floor(1000 + Math.random() * 9000)));
+  const [invite] = useState(() => shouldOfferInvite(window.location.search));
+  const [fromLink, setFromLink] = useState(invite.kind === 'valid');
+  const [name, setName] = useState(() => invite.kind === 'valid' ? '' : user?.username ?? ('Nova' + Math.floor(1000 + Math.random() * 9000)));
   const [mode, setMode] = useState<'solo' | 'online'>('solo');
-  const [modal, setModal] = useState<'join' | 'help' | 'mode' | 'outfit' | null>(null);
+  const [modal, setModal] = useState<'join' | 'help' | 'mode' | 'outfit' | null>(invite.kind === 'valid' ? 'join' : null);
   const [busy, setBusy] = useState<Action | null>(null);
-  const [error, setError] = useState('');
-  const [code, setCode] = useState('');
+  const [error, setError] = useState(invite.kind === 'invalid' ? 'El enlace de la sala no es válido.' : '');
+  const [rejected, setRejected] = useState(false);
+  const [code, setCode] = useState(invite.kind === 'valid' ? invite.code : '');
 
-  const act = async (action: Action) => {
+  useEffect(() => {
+    if (invite.kind === 'invalid') {
+      history.replaceState(history.state, '', removeRoomParam(window.location.href));
+    }
+  }, [invite]);
+
+  const act = async (action: Action, nameOverride?: string) => {
     if (busy) return;
-    const nickname = name.trim();
+    const nickname = (nameOverride ?? name).trim();
     if (nickname.length < 2) {
       setModal(null);
       setError('Escribe un nombre de al menos dos caracteres.');
       return;
     }
     setError('');
+    setRejected(false);
     setBusy(action);
     soundEngine.play('interact');
     try {
@@ -42,7 +53,14 @@ export function TitleScreen() {
         : action === 'online' ? emitQuickPlay(skinId)
         : action === 'create' ? emitCreateRoom({ mode: 'competitive', skinId })
         : emitJoinRoom(code.trim(), skinId));
-      if (!reply.ok) setError(reply.error ?? 'No se pudo iniciar la partida.');
+      if (!reply.ok) {
+        setError(reply.error ?? 'No se pudo iniciar la partida.');
+        if (action === 'join') setRejected(true);
+      }
+      else if (action === 'join' && fromLink) {
+        history.replaceState(history.state, '', removeRoomParam(window.location.href));
+        setFromLink(false);
+      }
     } catch (e) {
       setError(e instanceof Error && e.message.includes('nickname') ? e.message : 'El servidor no responde. Vuelve a intentarlo.');
     } finally {
@@ -50,10 +68,21 @@ export function TitleScreen() {
     }
   };
 
+  const close = () => {
+    setModal(null);
+    setError('');
+    setRejected(false);
+    if (fromLink) {
+      history.replaceState(history.state, '', removeRoomParam(window.location.href));
+      setFromLink(false);
+      if (!name.trim()) setName('Nova' + Math.floor(1000 + Math.random() * 9000));
+    }
+  };
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (settingsOpen || busy || e.repeat) return;
-      if (e.key === 'Escape') { setModal(null); setError(''); }
+      if (e.key === 'Escape') close();
       if (modal || (e.target as HTMLElement)?.matches('button,input')) return;
       if (e.key === 'Enter' || e.code === 'Space') {
         e.preventDefault();
@@ -64,7 +93,6 @@ export function TitleScreen() {
     return () => window.removeEventListener('keydown', onKey);
   });
 
-  const close = () => { setModal(null); setError(''); };
   return (
     <main className="title-screen custom-scrollbar">
       <div className="title-layout">
@@ -138,11 +166,21 @@ export function TitleScreen() {
           <button className="close" aria-label="Cerrar" onClick={close} disabled={!!busy}><X/></button>
           {modal === 'join' && <form onSubmit={e => {e.preventDefault(); void act('join');}}>
             <h2>Unirse a una sala</h2>
-            <p>Ingresa el código de seis caracteres de tu anfitrión.</p>
-            <input className="code-input" aria-label="Código de sala" placeholder="A7K9P2" autoFocus required minLength={6} maxLength={6}
-              value={code} onChange={e => setCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''))} />
+            {fromLink
+              ? <p>Escribe tu nombre para entrar a la sala {code}.</p>
+              : <p>Ingresa el código de seis caracteres de tu anfitrión.</p>}
+            {fromLink && <input aria-label="Tu nombre" placeholder="Tu nombre" autoFocus maxLength={18}
+              value={name} onChange={e => setName(e.target.value)} />}
+            {!fromLink && <input className="code-input" aria-label="Código de sala" placeholder="A7K9P2" autoFocus required minLength={6} maxLength={6}
+              value={code} onChange={e => setCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''))} />}
             {error && <p role="alert">{error}</p>}
-            <button className="action-gold" disabled={!!busy || code.length !== 6}>{busy ? 'Entrando…' : 'Entrar'}</button>
+            <button className="action-gold" disabled={!!busy || code.length !== 6 || (fromLink && name.trim().length < 2)}>{busy ? 'Entrando…' : 'Entrar'}</button>
+            {fromLink && rejected && <button type="button" className="action-gold" disabled={!!busy} onClick={() => {
+              const nick = name.trim().length >= 2 ? name.trim() : 'Nova' + Math.floor(1000 + Math.random() * 9000);
+              close();
+              setName(nick);
+              void act('online', nick);
+            }}>Jugar en línea</button>}
           </form>}
           {modal === 'outfit' && <>
             <h2>Kestrel 07</h2>
